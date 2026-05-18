@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:background="@drawable/bg_dialog">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Personalização"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginBottom="24dp"/>
+
+        <!-- Seção de Cor do Texto -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cor do Texto (App)"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="12dp"/>
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:layout_marginBottom="24dp">
+
+            <Button android:id="@+id/btn_text_black" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="Preto" android:backgroundTint="@android:color/black" android:textColor="@android:color/white" android:layout_margin="2dp" style="@style/Widget.Material3.Button.TonalButton"/>
+            <Button android:id="@+id/btn_text_white" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="Branco" android:backgroundTint="@android:color/white" android:textColor="@android:color/black" android:layout_margin="2dp" style="@style/Widget.Material3.Button.TonalButton"/>
+            <Button android:id="@+id/btn_text_blue" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="Azul" android:backgroundTint="#2196F3" android:layout_margin="2dp" style="@style/Widget.Material3.Button.TonalButton"/>
+            <Button android:id="@+id/btn_text_green" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="Verde" android:backgroundTint="#4CAF50" android:layout_margin="2dp" style="@style/Widget.Material3.Button.TonalButton"/>
+            <Button android:id="@+id/btn_text_yellow" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="Amarelo" android:backgroundTint="#FFEB3B" android:textColor="@android:color/black" android:layout_margin="2dp" style="@style/Widget.Material3.Button.TonalButton"/>
+            <Button android:id="@+id/btn_text_orange" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:text="Laranja" android:backgroundTint="#FF9800" android:layout_margin="2dp" style="@style/Widget.Material3.Button.TonalButton"/>
+        </GridLayout>
+
+        <!-- Seção de Cor de Fundo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cor de Fundo (Tema)"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="12dp"/>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="24dp">
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <View android:id="@+id/bg_theme_default" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp" android:background="@drawable/bg_gradient" />
+                <View android:id="@+id/bg_theme_dark" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp" android:background="@drawable/bg_color_circle" android:backgroundTint="#121212" />
+                <View android:id="@+id/bg_theme_blue" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp" android:background="@drawable/bg_color_circle" android:backgroundTint="#E3F2FD" />
+                <View android:id="@+id/bg_theme_sepia" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp" android:background="@drawable/bg_color_circle" android:backgroundTint="#F4ECD8" />
+                <View android:id="@+id/bg_theme_pink" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp" android:background="@drawable/bg_color_circle" android:backgroundTint="#FCE4EC" />
+                <View android:id="@+id/bg_theme_purple" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp" android:background="@drawable/bg_color_circle" android:backgroundTint="#F3E5F5" />
+                <View android:id="@+id/bg_theme_green" android:layout_width="48dp" android:layout_height="48dp" android:layout_margin="6dp" android:background="@drawable/bg_color_circle" android:backgroundTint="#E8F5E9" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_reset_defaults"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Resetar para o Padrão"
+            app:strokeColor="#FF5252"
+            android:textColor="#FF5252"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_close_settings"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fechar"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_dialog"
+    android:padding="@dimen/spacing_large">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/note_new"
+        style="@style/App.Text.Headline"
+        android:textSize="@dimen/text_h3"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/spacing_large" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/App.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_medium"
+        android:hint="@string/note_title">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:inputType="textCapSentences" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/App.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_medium"
+        android:hint="@string/note_category">
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/sp_category"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_primary"
+            android:inputType="none" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/note_color"
+        style="@style/App.Text.Body"
+        android:textSize="@dimen/text_caption"
+        android:layout_marginBottom="@dimen/spacing_small" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginBottom="@dimen/spacing_large">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+            <View android:id="@+id/color_yellow" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_blue" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_green" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_pink" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_purple" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_orange" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_red" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_teal" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_indigo" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+            <View android:id="@+id/color_grey" android:layout_width="@dimen/avatar_size" android:layout_height="@dimen/avatar_size" android:layout_margin="@dimen/spacing_tiny" android:background="@drawable/bg_color_circle" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/App.Input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/spacing_large"
+        android:hint="@string/note_content">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_content"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:gravity="top"
+            android:textColor="@color/text_primary"
+            android:inputType="textMultiLine|textCapSentences" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_cancel"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/button_height"
+            android:text="@string/action_cancel"
+            android:textColor="@color/text_secondary"
+            android:layout_marginEnd="@dimen/spacing_medium" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_save"
+            android:layout_width="160dp"
+            android:layout_height="@dimen/button_height"
+            android:text="@string/action_save"
+            android:textStyle="bold"
+            app:cornerRadius="@dimen/card_radius_medium"
+            app:backgroundTint="@color/accent_purple" />
+    </LinearLayout>
+</LinearLayout>

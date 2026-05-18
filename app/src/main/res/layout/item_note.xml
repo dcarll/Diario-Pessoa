@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_note"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_medium"
+    style="@style/NoteCard">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/spacing_medium">
+
+        <TextView
+            android:id="@+id/tv_note_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/text_h3"
+            android:textStyle="bold"
+            android:textColor="@color/text_black"
+            android:maxLines="1"
+            android:ellipsize="end"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/btn_note_favorite" />
+
+        <ImageButton
+            android:id="@+id/btn_note_favorite"
+            android:layout_width="@dimen/icon_size_large"
+            android:layout_height="@dimen/icon_size_large"
+            android:background="@null"
+            android:src="@drawable/ic_star_outline"
+            app:tint="@color/text_black"
+            android:alpha="0.6"
+            android:contentDescription="Favorite"
+            app:layout_constraintTop_toTopOf="@+id/tv_note_title"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_note_title"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_note_content"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:textSize="@dimen/text_body_large"
+            android:textColor="@color/text_black"
+            android:alpha="0.8"
+            android:maxLines="2"
+            android:ellipsize="end"
+            app:layout_constraintTop_toBottomOf="@+id/tv_note_title"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_note_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:textSize="@dimen/text_caption"
+            android:textStyle="bold"
+            android:textColor="@color/text_black"
+            android:alpha="0.5"
+            app:layout_constraintTop_toBottomOf="@+id/tv_note_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <ImageView
+            android:id="@+id/iv_audio_indicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="8dp"
+            android:src="@drawable/ic_mic"
+            app:tint="@color/text_black"
+            android:alpha="0.5"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="@+id/tv_note_date"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_note_date"
+            app:layout_constraintStart_toEndOf="@+id/tv_note_date"
+            android:contentDescription="Audio indicator" />
+
+        <ImageView
+            android:id="@+id/iv_image_indicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="4dp"
+            android:src="@drawable/ic_image"
+            app:tint="@color/text_black"
+            android:alpha="0.5"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="@+id/tv_note_date"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_note_date"
+            app:layout_constraintStart_toEndOf="@+id/iv_audio_indicator"
+            android:contentDescription="Image indicator" />
+
+        <ImageButton
+            android:id="@+id/btn_delete_note"
+            android:layout_width="@dimen/icon_size_large"
+            android:layout_height="@dimen/icon_size_large"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_delete"
+            app:tint="@color/text_black"
+            android:alpha="0.6"
+            android:contentDescription="Delete"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Helper fields -->
+        <View android:id="@+id/view_note_color" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
+        <TextView android:id="@+id/tv_note_category" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

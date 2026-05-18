@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+
+    <!-- Toolbar Topo -->
+    <LinearLayout
+        android:id="@+id/toolbar_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="@dimen/main_toolbar_padding_top"
+        android:paddingBottom="8dp"
+        android:paddingHorizontal="16dp"
+        android:elevation="10dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="54dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_search_bar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_search"
+                app:tint="@color/text_hint"
+                android:contentDescription="Search Icon" />
+
+            <EditText
+                android:id="@+id/et_search"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="@null"
+                android:hint="Search"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textSize="15sp"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textCursorDrawable="@null" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_home"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_search_bar"
+            android:src="@drawable/ic_refresh"
+            app:tint="@color/text_primary"
+            android:padding="14dp"
+            android:contentDescription="Refresh" />
+    </LinearLayout>
+
+    <!-- Container Conteúdo -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/fragment_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar_container"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Overlay de Pesquisa em Tempo Real -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_search_results"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:visibility="gone"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="20dp"
+        app:cardBackgroundColor="@color/nav_background"
+        app:layout_constraintTop_toBottomOf="@+id/toolbar_container"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_global_search_results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxHeight="400dp"
+            android:padding="8dp"
+            android:clipToPadding="false" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- Menu Expansível Bottom Right -->
+    <LinearLayout
+        android:id="@+id/layout_menu_expandable"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="40dp"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:elevation="15dp">
+
+        <!-- Configurações (Novo local) -->
+        <LinearLayout
+            android:id="@+id/container_fab_settings"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btn_settings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_settings"
+                app:fabSize="mini"
+                app:backgroundTint="@color/nav_background"
+                app:tint="@color/text_primary"
+                android:contentDescription="Configurações" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ajustes"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- Eventos -->
+        <LinearLayout
+            android:id="@+id/container_fab_events"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_events"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_events_new"
+                app:fabSize="mini"
+                app:backgroundTint="@color/nav_background"
+                app:tint="@color/text_primary"
+                android:contentDescription="Eventos" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Eventos"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp"
+                android:shadowColor="#CC000000"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="4" />
+        </LinearLayout>
+
+        <!-- Tarefas -->
+        <LinearLayout
+            android:id="@+id/container_fab_tasks"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_tasks"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_tasks_new"
+                app:fabSize="mini"
+                app:backgroundTint="@color/nav_background"
+                app:tint="@color/text_primary"
+                android:contentDescription="Tarefas" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tarefas"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp"
+                android:shadowColor="#CC000000"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="4" />
+        </LinearLayout>
+
+        <!-- Calendário -->
+        <LinearLayout
+            android:id="@+id/container_fab_calendar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_calendar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_calendar_new"
+                app:fabSize="mini"
+                app:backgroundTint="@color/nav_background"
+                app:tint="@color/text_primary"
+                android:contentDescription="Calendário" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calendário"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp"
+                android:shadowColor="#CC000000"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="4" />
+        </LinearLayout>
+
+        <!-- Notas -->
+        <LinearLayout
+            android:id="@+id/container_fab_notes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_notes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_notes_new"
+                app:fabSize="mini"
+                app:backgroundTint="@color/nav_background"
+                app:tint="@color/text_primary"
+                android:contentDescription="Notas" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Notas"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp"
+                android:shadowColor="#CC000000"
+                android:shadowDx="0"
+                android:shadowDy="0"
+                android:shadowRadius="4" />
+        </LinearLayout>
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_menu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_menu_list"
+            app:backgroundTint="@color/accent_purple"
+            app:tint="@color/text_primary"
+            android:contentDescription="Menu"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.RoundedSquare"
+            android:elevation="10dp" />
+    </LinearLayout>
+
+    <!-- FAB Verde e Móvel -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="16dp"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/accent_green"
+        app:tint="@color/text_primary"
+        app:elevation="30dp"
+        app:pressedTranslationZ="40dp"
+        app:fabSize="normal"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.RoundedSquare"
+        android:contentDescription="Adicionar" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

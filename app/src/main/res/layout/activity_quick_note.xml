@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_gradient"
+    android:padding="24dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/text_primary"
+            android:contentDescription="Voltar" />
+
+        <TextView
+            android:id="@+id/tv_header_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="Anotação Rápida"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_toEndOf="@id/btn_back"
+            android:layout_toStartOf="@id/btn_delete"
+            android:gravity="center" />
+
+        <ImageButton
+            android:id="@+id/btn_delete"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_toStartOf="@id/btn_save_top"
+            android:layout_marginEnd="12dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_delete"
+            app:tint="#FF5252"
+            android:visibility="gone"
+            android:contentDescription="Excluir" />
+
+        <ImageButton
+            android:id="@+id/btn_save_top"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_add"
+            android:rotation="45"
+            app:tint="@color/text_secondary"
+            android:contentDescription="Cancelar" />
+    </RelativeLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/GlassCard">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <EditText
+                        android:id="@+id/et_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:hint="Título"
+                        android:textColor="@android:color/black"
+                        android:textColorHint="@color/text_hint"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:inputType="textCapSentences"
+                        android:layout_marginBottom="8dp"
+                        android:paddingEnd="48dp"
+                        android:paddingRight="48dp"
+                        android:textCursorDrawable="@null" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="COR DA NOTA"
+                        android:textColor="@color/text_hint"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="8dp" />
+
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none"
+                        android:layout_marginBottom="12dp">
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <View android:id="@+id/color_yellow" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_blue" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_green" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_pink" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_purple" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_orange" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_red" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_teal" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_indigo" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                            <View android:id="@+id/color_grey" android:layout_width="32dp" android:layout_height="32dp" android:layout_margin="4dp" android:background="@drawable/bg_color_circle" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <!-- Barra de Ferramentas de Formatação -->
+                    <HorizontalScrollView
+                        android:id="@+id/scroll_format_toolbar"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:scrollbars="none"
+                        android:background="#1A000000"
+                        android:layout_marginBottom="8dp">
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:paddingHorizontal="8dp">
+                            <ImageButton android:id="@+id/btn_format_bold" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_format_bold" android:background="?attr/selectableItemBackgroundBorderless" app:tint="@color/text_primary" />
+                            <ImageButton android:id="@+id/btn_format_underline" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_format_underline" android:background="?attr/selectableItemBackgroundBorderless" app:tint="@color/text_primary" />
+                            <ImageButton android:id="@+id/btn_format_size" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_format_size" android:background="?attr/selectableItemBackgroundBorderless" app:tint="@color/text_primary" />
+                            <ImageButton android:id="@+id/btn_format_color" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_format_color" android:background="?attr/selectableItemBackgroundBorderless" app:tint="@color/text_primary" />
+                            <ImageButton android:id="@+id/btn_format_highlight" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_format_highlight" android:background="?attr/selectableItemBackgroundBorderless" app:tint="@color/text_primary" />
+                            <View android:layout_width="1dp" android:layout_height="24dp" android:background="@color/glass_white_15" android:layout_marginHorizontal="8dp" />
+                            <ImageButton android:id="@+id/btn_add_checklist" android:layout_width="40dp" android:layout_height="40dp" android:src="@drawable/ic_format_list" android:background="?attr/selectableItemBackgroundBorderless" app:tint="@color/accent_purple" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <!-- Seção de Lista de Tarefas (Checklist) -->
+                    <LinearLayout
+                        android:id="@+id/layout_checklist_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="4dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="LISTA DE TAREFAS"
+                                android:textColor="@color/accent_purple"
+                                android:textSize="11sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_toggle_all_checklist"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Marcar tudo"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="11sp"
+                                android:padding="4dp"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:background="?attr/selectableItemBackground" />
+                        </LinearLayout>
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rv_checklist"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:nestedScrollingEnabled="false" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_new_checklist_item"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+ Adicionar item"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <EditText
+                        android:id="@+id/et_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="200dp"
+                        android:background="@null"
+                        android:hint="Comece a escrever..."
+                        android:textColor="@color/text_secondary"
+                        android:textColorHint="@color/text_hint"
+                        android:gravity="top"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:textSize="16sp"
+                        android:textCursorDrawable="@null" />
+
+                    <!-- Seção de Imagens -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_images"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone"
+                        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+                    <!-- Seção de Áudio Melhorada -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/card_audio_section"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        app:cardCornerRadius="20dp"
+                        app:cardElevation="0dp"
+                        app:strokeWidth="2dp"
+                        app:strokeColor="@color/accent_purple"
+                        app:cardBackgroundColor="#1A000000">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:padding="12dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal"
+                                android:gravity="center_vertical"
+                                android:paddingHorizontal="8dp"
+                                android:layout_marginBottom="8dp">
+
+                                <TextView
+                                    android:id="@+id/tv_audio_status"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="Anotações de Voz"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="14sp"
+                                    android:textStyle="bold" />
+
+                                <ImageButton
+                                    android:id="@+id/btn_record"
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:background="@drawable/bg_color_circle"
+                                    android:src="@drawable/ic_mic"
+                                    app:tint="@android:color/white"
+                                    android:backgroundTint="@color/accent_purple"
+                                    android:contentDescription="Gravar novo áudio" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tv_recording_time"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="00:00"
+                                android:textColor="@color/accent_purple"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:visibility="gone"
+                                android:layout_marginBottom="8dp"/>
+
+                            <!-- Lista de Áudios -->
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/rv_audios"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:maxHeight="150dp"
+                                android:layout_marginBottom="4dp"
+                                android:visibility="gone"/>
+
+                            <!-- Player Ativo -->
+                            <LinearLayout
+                                android:id="@+id/layout_active_player"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:padding="8dp"
+                                android:background="#1A8748FF"
+                                android:visibility="gone">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:gravity="center_vertical">
+
+                                    <ImageButton
+                                        android:id="@+id/btn_play_audio"
+                                        android:layout_width="36dp"
+                                        android:layout_height="36dp"
+                                        android:background="@drawable/bg_color_circle"
+                                        android:src="@drawable/ic_play"
+                                        app:tint="@android:color/white"
+                                        android:backgroundTint="@color/accent_blue"
+                                        android:contentDescription="Reproduzir" />
+
+                                    <SeekBar
+                                        android:id="@+id/audio_seekbar"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:progressTint="@color/accent_blue"
+                                        android:thumbTint="@color/accent_blue" />
+
+                                    <ImageButton
+                                        android:id="@+id/btn_delete_audio"
+                                        android:layout_width="36dp"
+                                        android:layout_height="36dp"
+                                        android:background="?attr/selectableItemBackgroundBorderless"
+                                        android:src="@drawable/ic_delete"
+                                        app:tint="#FF5252"
+                                        android:contentDescription="Excluir" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal"
+                                    android:paddingHorizontal="40dp">
+                                    <TextView
+                                        android:id="@+id/tv_current_time"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_weight="1"
+                                        android:text="00:00"
+                                        android:textSize="10sp"
+                                        android:textColor="@color/text_secondary" />
+                                    <TextView
+                                        android:id="@+id/tv_total_time"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="00:00"
+                                        android:textSize="10sp"
+                                        android:textColor="@color/text_secondary" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btn_add_image"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_color_circle"
+                    android:backgroundTint="@color/accent_purple"
+                    android:src="@drawable/ic_image"
+                    app:tint="@android:color/white"
+                    android:elevation="4dp"
+                    android:contentDescription="Adicionar Imagem" />
+
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

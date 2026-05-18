@@ -1,0 +1,48 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Sombra suave no fundo -->
+    <path
+        android:fillColor="#22000000"
+        android:pathData="M15,10h75v85H15z" />
+
+    <!-- Papel do Caderno (Cor Creme/Bege da imagem) -->
+    <path
+        android:fillColor="#FDF5E6"
+        android:pathData="M12,8h72v82H12z" />
+
+    <!-- Borda do Papel -->
+    <path
+        android:strokeColor="#DEB887"
+        android:strokeWidth="1"
+        android:pathData="M12,8h72v82H12z" />
+
+    <!-- Espiral do Caderno (Lado Esquerdo) -->
+    <path android:fillColor="#424242" android:pathData="M8,15h8v2H8z" />
+    <path android:fillColor="#424242" android:pathData="M8,25h8v2H8z" />
+    <path android:fillColor="#424242" android:pathData="M8,35h8v2H8z" />
+    <path android:fillColor="#424242" android:pathData="M8,45h8v2H8z" />
+    <path android:fillColor="#424242" android:pathData="M8,55h8v2H8z" />
+    <path android:fillColor="#424242" android:pathData="M8,65h8v2H8z" />
+    <path android:fillColor="#424242" android:pathData="M8,75h8v2H8z" />
+    <path android:fillColor="#424242" android:pathData="M8,85h8v2H8z" />
+
+    <!-- Caneta (Estilo moderno e diagonal como na imagem) -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M40,75 L80,25 L85,30 L45,80 Z" />
+
+    <!-- Ponta da Caneta -->
+    <path
+        android:fillColor="#212121"
+        android:pathData="M38,77 L42,73 L40,75 Z" />
+
+    <!-- Clipe da Caneta -->
+    <path
+        android:fillColor="#616161"
+        android:pathData="M70,37 L78,27 L80,29 L72,39 Z" />
+
+</vector>

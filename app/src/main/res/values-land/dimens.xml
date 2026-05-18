@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="main_toolbar_padding_top">16dp</dimen>
+    <dimen name="fab_bottom_offset">60dp</dimen>
+    <dimen name="spacing_huge">16dp</dimen>
+</resources>

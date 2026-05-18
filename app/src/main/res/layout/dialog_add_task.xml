@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="28dp">
+
+            <TextView
+                android:id="@+id/tv_dialog_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/task_new"
+                style="@style/App.Text.Headline"
+                android:textSize="22sp"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <EditText
+                android:id="@+id/et_title"
+                android:layout_width="0dp"
+                android:layout_height="54dp"
+                android:layout_marginTop="24dp"
+                android:background="@drawable/bg_search_bar"
+                android:hint="@string/task_title"
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textSize="15sp"
+                android:inputType="textCapSentences"
+                app:layout_constraintTop_toBottomOf="@+id/tv_dialog_title"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <EditText
+                android:id="@+id/et_description"
+                android:layout_width="0dp"
+                android:layout_height="100dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_search_bar"
+                android:hint="@string/task_description"
+                android:padding="16dp"
+                android:gravity="top"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textSize="15sp"
+                android:inputType="textMultiLine|textCapSentences"
+                app:layout_constraintTop_toBottomOf="@+id/et_title"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Categoria -->
+            <TextView
+                android:id="@+id/lbl_cat"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Categoria"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginTop="20dp"
+                app:layout_constraintTop_toBottomOf="@+id/et_description"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/cg_category"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:singleSelection="true"
+                app:selectionRequired="true"
+                app:layout_constraintTop_toBottomOf="@+id/lbl_cat">
+                <com.google.android.material.chip.Chip android:id="@+id/chip_cat_pessoal" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pessoal" app:chipBackgroundColor="@color/glass_white_10" app:checkedIconVisible="false" android:textColor="@color/text_primary" />
+                <com.google.android.material.chip.Chip android:id="@+id/chip_cat_trabalho" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Trabalho" app:chipBackgroundColor="@color/glass_white_10" app:checkedIconVisible="false" android:textColor="@color/text_primary" />
+                <com.google.android.material.chip.Chip android:id="@+id/chip_cat_estudos" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Estudos" app:chipBackgroundColor="@color/glass_white_10" app:checkedIconVisible="false" android:textColor="@color/text_primary" />
+                <com.google.android.material.chip.Chip android:id="@+id/chip_cat_saude" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Saúde" app:chipBackgroundColor="@color/glass_white_10" app:checkedIconVisible="false" android:textColor="@color/text_primary" />
+                <com.google.android.material.chip.Chip android:id="@+id/chip_cat_social" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Social" app:chipBackgroundColor="@color/glass_white_10" app:checkedIconVisible="false" android:textColor="@color/text_primary" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Prioridade -->
+            <TextView
+                android:id="@+id/lbl_prio"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Prioridade"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp"
+                android:layout_marginTop="20dp"
+                app:layout_constraintTop_toBottomOf="@+id/cg_category"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/cg_priority"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:singleSelection="true"
+                app:selectionRequired="true"
+                app:layout_constraintTop_toBottomOf="@+id/lbl_prio">
+                <com.google.android.material.chip.Chip android:id="@+id/chip_prio_baixa" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Baixa" app:chipBackgroundColor="@color/glass_white_10" app:checkedIconVisible="false" android:textColor="@color/text_primary" />
+                <com.google.android.material.chip.Chip android:id="@+id/chip_prio_media" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Média" app:chipBackgroundColor="@color/glass_white_10" app:checkedIconVisible="false" android:textColor="@color/text_primary" />
+                <com.google.android.material.chip.Chip android:id="@+id/chip_prio_alta" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Alta" app:chipBackgroundColor="@color/glass_white_10" app:checkedIconVisible="false" android:textColor="@color/text_primary" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- Data e Hora -->
+            <LinearLayout
+                android:id="@+id/layout_datetime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="20dp"
+                app:layout_constraintTop_toBottomOf="@+id/cg_priority">
+                <LinearLayout
+                    android:id="@+id/container_date"
+                    android:layout_width="0dp"
+                    android:layout_height="54dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_search_bar"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_calendar_new" app:tint="@color/text_primary" />
+                    <TextView android:id="@+id/tv_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Data" android:textColor="@color/text_primary" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/container_time"
+                    android:layout_width="0dp"
+                    android:layout_height="54dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_search_bar"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="12dp">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_time" app:tint="@color/text_primary" />
+                    <TextView android:id="@+id/tv_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="09:00" android:textColor="@color/text_primary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Seção de Lembretes -->
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_reminder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="Ativar Lembrete"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@+id/layout_datetime" />
+
+            <LinearLayout
+                android:id="@+id/layout_reminder_options"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@+id/switch_reminder">
+
+                <CheckBox android:id="@+id/cb_rem_1h" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1 hora antes" android:textColor="@color/text_secondary" />
+                <CheckBox android:id="@+id/cb_rem_1d" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1 dia antes" android:textColor="@color/text_secondary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="8dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Personalizado:" android:textColor="@color/text_secondary" />
+                    <EditText
+                        android:id="@+id/et_custom_rem_value"
+                        android:layout_width="60dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_search_bar"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:textColor="@color/text_primary"
+                        android:maxLength="2" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="dias antes" android:textColor="@color/text_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_save"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="32dp"
+                android:text="@string/action_save"
+                android:textStyle="bold"
+                app:cornerRadius="16dp"
+                app:backgroundTint="@color/accent_purple"
+                app:layout_constraintTop_toBottomOf="@+id/layout_reminder_options"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,12 @@
+{
+  "project_name": "Diário Pessoal Android",
+  "language": "Java",
+  "framework": "Android SDK",
+  "styling": "Material Design 3 / Glassmorphism",
+  "database": "SQLite",
+  "workflows": {
+    "plan_phase": "detailed",
+    "code_review": "strict",
+    "testing": "manual+automated"
+  }
+}

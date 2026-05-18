@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito Sans", sans-serif;
+
+  --color-primary: #4f378a;
+  --color-primary-container: #6750a4;
+  --color-on-primary-container: #e0d2ff;
+  
+  --color-surface-glass: rgba(255, 255, 255, 0.15);
+  --color-surface-glass-darker: rgba(255, 255, 255, 0.25);
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  
+  --spacing-container: 20px;
+}
+
+@layer base {
+  body {
+    @apply font-body bg-fixed min-h-screen text-[#1d1b20];
+    background: linear-gradient(135deg, #a855f7 0%, #06b6d4 100%);
+  }
+}
+
+@layer components {
+  .glass {
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  .glass-card {
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.2);
+    @apply rounded-xl p-4;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

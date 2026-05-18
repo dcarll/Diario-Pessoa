@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <!-- A imagem deve ocupar todo o espaço e permitir zoom -->
+    <com.github.chrisbanes.photoview.PhotoView
+        android:id="@+id/iv_full_screen"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="Imagem em tela cheia com zoom" />
+
+    <!-- Seta Anterior: Centralizada verticalmente à esquerda -->
+    <ImageButton
+        android:id="@+id/btn_prev_image"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:background="@drawable/bg_color_circle"
+        android:backgroundTint="#80000000"
+        android:src="@drawable/ic_arrow_back"
+        app:tint="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:contentDescription="Anterior" />
+
+    <!-- Seta Próxima: Centralizada verticalmente à direita -->
+    <ImageButton
+        android:id="@+id/btn_next_image"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginEnd="16dp"
+        android:background="@drawable/bg_color_circle"
+        android:backgroundTint="#80000000"
+        android:src="@drawable/ic_arrow_forward"
+        app:tint="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="Próxima" />
+
+    <!-- Botão Fechar (X): No topo à direita -->
+    <ImageButton
+        android:id="@+id/btn_close_full_screen"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_color_circle"
+        android:backgroundTint="#80000000"
+        android:src="@drawable/ic_add"
+        android:rotation="45"
+        app:tint="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="Fechar" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

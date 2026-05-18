@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing -->
+    <dimen name="screen_padding">32dp</dimen>
+    <dimen name="spacing_medium">24dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="text_h1">36sp</dimen>
+    <dimen name="text_h2">32sp</dimen>
+    <dimen name="text_h3">28sp</dimen>
+    <dimen name="text_body_large">20sp</dimen>
+
+    <!-- Components -->
+    <dimen name="calendar_tile_size">64dp</dimen>
+</resources>

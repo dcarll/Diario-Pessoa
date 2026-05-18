@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Diário Pessoal</string>
+    <string name="notification_channel_id">diario_lembretes</string>
+    <string name="notification_channel_name">Lembretes</string>
+
+    <!-- Navegação -->
+    <string name="nav_events">Eventos</string>
+    <string name="nav_tasks">Tarefas</string>
+    <string name="nav_calendar">Calendário</string>
+    <string name="nav_notes">Notas</string>
+
+    <!-- Ações Genéricas -->
+    <string name="action_add">Adicionar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_search">Pesquisar…</string>
+
+    <string name="tasks_and_events_header">Tarefas e Eventos — %1$s</string>
+    <string name="time_prefix">🕐 %1$s</string>
+    <string name="repeat_prefix">↻ %1$s</string>
+    <string name="category_prefix">• %1$s</string>
+
+    <!-- Tasks -->
+    <string name="task_new">Nova Tarefa</string>
+    <string name="task_title">Título da tarefa</string>
+    <string name="task_description">Descrição (opcional)</string>
+    <string name="task_category">Categoria</string>
+    <string name="task_priority">Prioridade</string>
+    <string name="task_date">Data</string>
+    <string name="task_time">Hora</string>
+    <string name="task_reminder">Lembrete</string>
+    <string name="task_empty">Nenhuma tarefa encontrada.\nToque em + para criar.</string>
+
+    <!-- Events -->
+    <string name="event_new">Novo Evento</string>
+    <string name="event_title">Título do evento</string>
+    <string name="event_description">Descrição (opcional)</string>
+    <string name="event_date">Data</string>
+    <string name="event_time">Hora</string>
+    <string name="event_repeat">Repetição</string>
+    <string name="event_reminder">Lembrete</string>
+    <string name="event_empty">Nenhum evento encontrado.\nToque em + para criar.</string>
+
+    <!-- Notes -->
+    <string name="note_new">Nova Anotação</string>
+    <string name="note_title">Título</string>
+    <string name="note_content">Comece a escrever…</string>
+    <string name="note_category">Categoria</string>
+    <string name="note_color">Cor</string>
+    <string name="note_empty">Nenhuma anotação encontrada.\nToque em + para criar.</string>
+
+    <!-- Categories -->
+    <string-array name="task_categories">
+        <item>Pessoal</item>
+        <item>Trabalho</item>
+        <item>Estudos</item>
+        <item>Saúde</item>
+        <item>Social</item>
+    </string-array>
+
+    <string-array name="note_categories">
+        <item>Pessoal</item>
+        <item>Trabalho</item>
+        <item>Estudos</item>
+        <item>Ideias</item>
+        <item>Importante</item>
+    </string-array>
+
+    <string-array name="priorities">
+        <item>Baixa</item>
+        <item>Média</item>
+        <item>Alta</item>
+    </string-array>
+
+    <string-array name="repeat_types">
+        <item>Nenhuma</item>
+        <item>Diária</item>
+        <item>Semanal</item>
+        <item>Mensal</item>
+    </string-array>
+
+    <string-array name="reminder_options">
+        <item>No horário</item>
+        <item>5 minutos antes</item>
+        <item>15 minutos antes</item>
+        <item>1 hora antes</item>
+        <item>Um dia antes</item>
+    </string-array>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gradiente Principal - Fiel às imagens -->
+    <color name="gradient_start">#4A148C</color> <!-- Roxo Profundo -->
+    <color name="gradient_middle">#1E88E5</color> <!-- Azul Médio -->
+    <color name="gradient_end">#00ACC1</color> <!-- Ciano/Teal -->
+
+    <!-- Cores de Destaque -->
+    <color name="accent_purple">#673AB7</color>
+    <color name="accent_purple_dark">#4527A0</color>
+    <color name="accent_blue">#039BE5</color>
+    <color name="accent_green">#00E676</color>
+    <color name="accent_yellow">#FFD700</color>
+    <color name="priority_high">#FF5252</color>
+    <color name="accent_pink">#FF6B8A</color>
+    <color name="accent_orange">#FF8C00</color>
+
+    <!-- Glassmorphism -->
+    <color name="glass_white_05">#0DFFFFFF</color>
+    <color name="glass_white_10">#1AFFFFFF</color>
+    <color name="glass_white_15">#26FFFFFF</color>
+    <color name="glass_white_20">#33FFFFFF</color>
+
+    <!-- Retrocompatibilidade de nomes -->
+    <color name="glass_card_bg">#1AFFFFFF</color>
+    <color name="glass_card_stroke">#33FFFFFF</color>
+
+    <!-- Navegação e Dialogs -->
+    <color name="nav_active">#FFFFFF</color>
+    <color name="nav_inactive">#CCFFFFFF</color>
+    <color name="nav_background">#E60D0D1A</color>
+    <color name="dialog_bg">#201A3D</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_hint">#66FFFFFF</color>
+    <color name="text_black">#212121</color>
+
+    <!-- Cores Sólidas para Anotações -->
+    <color name="note_yellow">#FFEB3B</color>
+    <color name="note_blue">#81D4FA</color>
+    <color name="note_green">#A5D6A7</color>
+    <color name="note_pink">#FFCDD2</color>
+    <color name="note_purple">#E1BEE7</color>
+
+    <!-- Material Theme Mapping -->
+    <color name="md_theme_primary">#673AB7</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_secondary">#039BE5</color>
+    <color name="md_theme_surface">#1A1A2E</color>
+    <color name="md_theme_background">#0D0D1A</color>
+</resources>
